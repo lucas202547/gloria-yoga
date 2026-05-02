@@ -51,22 +51,6 @@
     </div>
   </section>
 
-  <!-- ═══ NAVIGATION SECONDAIRE ════════════════════════════════════════ -->
-  <nav class="bg-[#b8cdd6]">
-    <ul class="max-w-6xl mx-auto flex">
-      <li v-for="link in secLinks" :key="link.to" class="flex-1">
-        <RouterLink
-          :to="link.to"
-          class="block text-center font-sans text-xs font-semibold tracking-widest uppercase text-[#4a5560] py-4 hover:bg-[#7a9aaa] hover:text-white transition-colors"
-          active-class="bg-[#7a9aaa] text-white"
-          exact-active-class="bg-[#7a9aaa] text-white"
-        >
-          {{ link.label }}
-        </RouterLink>
-      </li>
-    </ul>
-  </nav>
-
   <!-- ═══ SECTION 2 COLONNES ════════════════════════════════════════════ -->
   <section class="py-20 px-6 bg-[#f0ede8]">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
@@ -160,13 +144,6 @@
 </template>
 
 <script setup>
-const secLinks = [
-  { to: '/', label: 'Accueil' },
-  { to: '/a-propos', label: 'À propos' },
-  { to: '/cours', label: 'Cours' },
-  { to: '/contact', label: 'Contact' },
-]
-
 const temoignages = [
   {
     quote: 'Gloria a transformé ma relation à mon corps. Ses cours sont une bulle de sérénité dans ma semaine chargée.',
