@@ -1,67 +1,68 @@
 <template>
+  <div>
   <!-- Header -->
-  <section class="py-20 px-6 bg-[#3d4a5c] text-center">
-    <p class="text-[#c9a84c] font-sans text-xs tracking-[0.3em] uppercase mb-4">Parlons-nous</p>
-    <h1 class="font-serif text-5xl md:text-6xl font-light text-[#f4f3f0]">Contact</h1>
+  <section class="py-20 px-6 bg-[#4a5560] text-center">
+    <p class="font-sans text-xs font-medium tracking-[0.3em] uppercase text-[#7a9aaa] mb-4">Parlons-nous</p>
+    <h1 class="font-sans text-5xl md:text-6xl font-bold uppercase text-white">Contact</h1>
   </section>
 
   <!-- Formulaire -->
-  <section class="py-24 px-6 bg-[#f4f3f0]">
+  <section class="py-24 px-6 bg-[#f0ede8]">
     <div class="max-w-2xl mx-auto">
       <!-- Succès -->
-      <div v-if="success" class="bg-[#7a8a7e]/10 border border-[#7a8a7e] p-8 text-center mb-8">
-        <p class="font-serif text-2xl text-[#3d4a5c] mb-2">Message envoyé ✦</p>
-        <p class="font-sans font-light text-[#7a8a7e]">Merci ! Gloria vous répondra dans les plus brefs délais.</p>
-        <button @click="reset" class="mt-6 font-sans text-xs tracking-widest uppercase text-[#c9a84c] hover:text-[#3d4a5c] transition-colors border-b border-[#c9a84c]">
+      <div v-if="success" class="bg-[#dce8ed] border border-[#7a9aaa] p-8 text-center mb-8">
+        <p class="font-sans text-2xl font-bold uppercase text-[#4a5560] mb-2">Message envoyé ✦</p>
+        <p class="font-sans font-light text-[#7a9aaa]">Merci ! Gloria vous répondra dans les plus brefs délais.</p>
+        <button @click="reset" class="mt-6 font-sans text-xs tracking-widest uppercase text-[#e8821e] hover:text-[#4a5560] transition-colors border-b border-[#e8821e]">
           Envoyer un autre message
         </button>
       </div>
 
       <form v-else @submit.prevent="submitForm" novalidate>
-        <div class="w-10 h-px bg-[#c9a84c] mb-10"></div>
-        <p class="font-sans font-light text-[#7a8a7e] mb-10 leading-relaxed">
+        <div class="w-10 h-1 bg-[#7a9aaa] mb-10"></div>
+        <p class="font-sans font-light text-[#7a9aaa] mb-10 leading-relaxed">
           Une question sur les cours, une envie de prendre un premier rendez-vous ? Écrivez-moi, je vous réponds sous 48h.
         </p>
 
         <!-- Erreur globale -->
-        <div v-if="errorMsg" class="bg-red-50 border border-red-200 text-red-700 font-sans text-sm p-4 mb-8">
+        <div v-if="errorMsg" class="bg-red-50 border border-red-300 text-red-700 font-sans text-sm p-4 mb-8">
           {{ errorMsg }}
         </div>
 
         <div class="flex flex-col gap-6">
           <!-- Nom -->
           <div>
-            <label class="block font-sans text-xs tracking-widest uppercase text-[#7a8a7e] mb-2" for="nom">Nom complet *</label>
+            <label class="block font-sans text-xs font-semibold tracking-widest uppercase text-[#4a5560] mb-2" for="nom">Nom complet *</label>
             <input
               id="nom"
               v-model="form.nom"
               type="text"
               required
               placeholder="Votre nom"
-              class="w-full bg-white border border-[#e8e6e0] focus:border-[#c9a84c] outline-none px-4 py-3 font-sans text-sm text-[#3d4a5c] placeholder-[#7a8a7e]/50 transition-colors"
+              class="w-full bg-white border border-[#dce8ed] focus:border-[#7a9aaa] outline-none px-4 py-3 font-sans text-sm text-[#4a5560] placeholder-[#7a9aaa]/50 transition-colors"
             />
           </div>
 
           <!-- Email -->
           <div>
-            <label class="block font-sans text-xs tracking-widest uppercase text-[#7a8a7e] mb-2" for="email">Adresse email *</label>
+            <label class="block font-sans text-xs font-semibold tracking-widest uppercase text-[#4a5560] mb-2" for="email">Adresse email *</label>
             <input
               id="email"
               v-model="form.email"
               type="email"
               required
               placeholder="votre@email.com"
-              class="w-full bg-white border border-[#e8e6e0] focus:border-[#c9a84c] outline-none px-4 py-3 font-sans text-sm text-[#3d4a5c] placeholder-[#7a8a7e]/50 transition-colors"
+              class="w-full bg-white border border-[#dce8ed] focus:border-[#7a9aaa] outline-none px-4 py-3 font-sans text-sm text-[#4a5560] placeholder-[#7a9aaa]/50 transition-colors"
             />
           </div>
 
           <!-- Cours -->
           <div>
-            <label class="block font-sans text-xs tracking-widest uppercase text-[#7a8a7e] mb-2" for="cours">Cours souhaité</label>
+            <label class="block font-sans text-xs font-semibold tracking-widest uppercase text-[#4a5560] mb-2" for="cours">Cours souhaité</label>
             <select
               id="cours"
               v-model="form.cours"
-              class="w-full bg-white border border-[#e8e6e0] focus:border-[#c9a84c] outline-none px-4 py-3 font-sans text-sm text-[#3d4a5c] transition-colors appearance-none cursor-pointer"
+              class="w-full bg-white border border-[#dce8ed] focus:border-[#7a9aaa] outline-none px-4 py-3 font-sans text-sm text-[#4a5560] transition-colors appearance-none cursor-pointer"
             >
               <option value="">Choisir un cours…</option>
               <option value="hatha">Hatha Yoga</option>
@@ -73,14 +74,14 @@
 
           <!-- Message -->
           <div>
-            <label class="block font-sans text-xs tracking-widest uppercase text-[#7a8a7e] mb-2" for="message">Message *</label>
+            <label class="block font-sans text-xs font-semibold tracking-widest uppercase text-[#4a5560] mb-2" for="message">Message *</label>
             <textarea
               id="message"
               v-model="form.message"
               required
               rows="5"
               placeholder="Dites-moi en quelques mots ce qui vous amène…"
-              class="w-full bg-white border border-[#e8e6e0] focus:border-[#c9a84c] outline-none px-4 py-3 font-sans text-sm text-[#3d4a5c] placeholder-[#7a8a7e]/50 transition-colors resize-none"
+              class="w-full bg-white border border-[#dce8ed] focus:border-[#7a9aaa] outline-none px-4 py-3 font-sans text-sm text-[#4a5560] placeholder-[#7a9aaa]/50 transition-colors resize-none"
             ></textarea>
           </div>
 
@@ -88,7 +89,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="w-full bg-[#3d4a5c] text-[#f4f3f0] font-sans font-medium text-sm tracking-widest uppercase py-4 hover:bg-[#c9a84c] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            class="w-full bg-[#e8821e] text-white font-sans font-bold text-sm tracking-widest uppercase py-4 hover:bg-[#cf7018] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <span v-if="loading" class="flex items-center justify-center gap-3">
               <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
@@ -105,14 +106,15 @@
   </section>
 
   <!-- Infos pratiques -->
-  <section class="py-16 px-6 bg-[#e8e6e0]">
+  <section class="py-16 px-6 bg-[#dce8ed]">
     <div class="max-w-3xl mx-auto grid md:grid-cols-3 gap-8 text-center">
       <div v-for="info in infos" :key="info.label">
-        <p class="font-sans text-xs tracking-widest uppercase text-[#c9a84c] mb-2">{{ info.label }}</p>
-        <p class="font-sans font-light text-[#3d4a5c]">{{ info.value }}</p>
+        <p class="font-sans text-xs font-semibold tracking-widest uppercase text-[#7a9aaa] mb-2">{{ info.label }}</p>
+        <p class="font-sans font-medium text-[#4a5560]">{{ info.value }}</p>
       </div>
     </div>
   </section>
+  </div>
 </template>
 
 <script setup>
@@ -165,8 +167,8 @@ function reset() {
 }
 
 const infos = [
-  { label: 'Email', value: 'gloria@yoga-paris.fr' },
-  { label: 'Studio', value: 'Paris 11e — Bastille' },
+  { label: 'Email', value: 'gloria@yoga-nice.fr' },
+  { label: 'Studio', value: 'Nice — Cours Saleya' },
   { label: 'Réponse', value: 'Sous 48 heures' },
 ]
 </script>

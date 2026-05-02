@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-[#f4f3f0]">
+  <div class="min-h-screen flex flex-col bg-[#f0ede8]">
     <NavBar />
     <main class="flex-1">
       <RouterView />

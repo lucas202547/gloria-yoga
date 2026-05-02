@@ -1,36 +1,35 @@
 <template>
   <!-- Header -->
-  <section class="py-20 px-6 bg-[#3d4a5c] text-center">
-    <p class="text-[#c9a84c] font-sans text-xs tracking-[0.3em] uppercase mb-4">Programme</p>
-    <h1 class="font-serif text-5xl md:text-6xl font-light text-[#f4f3f0]">Les cours</h1>
+  <section class="py-20 px-6 bg-[#4a5560] text-center">
+    <p class="font-sans text-xs font-medium tracking-[0.3em] uppercase text-[#7a9aaa] mb-4">Programme</p>
+    <h1 class="font-sans text-5xl md:text-6xl font-bold uppercase text-white">Les cours</h1>
   </section>
 
   <!-- Cours détaillés -->
-  <section class="py-20 px-6 bg-[#f4f3f0]">
+  <section class="py-20 px-6 bg-[#f0ede8]">
     <div class="max-w-4xl mx-auto flex flex-col gap-16">
       <article
         v-for="(cours, i) in cours"
         :key="cours.title"
         class="grid md:grid-cols-5 gap-10 items-start"
-        :class="i % 2 === 1 ? 'md:flex-row-reverse' : ''"
       >
         <!-- Infos -->
         <div class="md:col-span-3">
-          <div class="w-10 h-px bg-[#c9a84c] mb-5"></div>
-          <h2 class="font-serif text-4xl font-medium text-[#3d4a5c] mb-2">{{ cours.title }}</h2>
-          <p class="font-sans text-xs tracking-widest uppercase text-[#7a8a7e] mb-6">{{ cours.subtitle }}</p>
-          <p class="font-sans font-light text-[#3d4a5c] leading-relaxed mb-8">{{ cours.description }}</p>
+          <div class="w-10 h-1 bg-[#7a9aaa] mb-5"></div>
+          <h2 class="font-sans text-3xl font-bold uppercase text-[#4a5560] mb-2">{{ cours.title }}</h2>
+          <p class="font-sans text-xs tracking-widest uppercase text-[#7a9aaa] mb-6">{{ cours.subtitle }}</p>
+          <p class="font-sans font-light text-[#4a5560] leading-relaxed mb-8">{{ cours.description }}</p>
           <RouterLink to="/contact"
-            class="inline-block border border-[#c9a84c] text-[#c9a84c] font-sans text-xs font-medium tracking-widest uppercase px-6 py-3 hover:bg-[#c9a84c] hover:text-white transition-colors">
-            Réserver
+            class="inline-block bg-[#e8821e] text-white font-sans text-xs font-semibold tracking-widest uppercase px-6 py-3 hover:bg-[#cf7018] transition-colors">
+            Réserver ce cours
           </RouterLink>
         </div>
 
         <!-- Fiche -->
-        <div class="md:col-span-2 bg-white border border-[#e8e6e0] p-6 flex flex-col gap-4">
-          <div v-for="info in cours.infos" :key="info.label" class="flex justify-between items-center border-b border-[#e8e6e0] pb-3 last:border-0 last:pb-0">
-            <span class="font-sans text-xs tracking-widest uppercase text-[#7a8a7e]">{{ info.label }}</span>
-            <span class="font-sans text-sm font-medium text-[#3d4a5c]">{{ info.value }}</span>
+        <div class="md:col-span-2 bg-[#dce8ed] border border-[#b8cdd6] p-6 flex flex-col gap-4">
+          <div v-for="info in cours.infos" :key="info.label" class="flex justify-between items-center border-b border-[#b8cdd6] pb-3 last:border-0 last:pb-0">
+            <span class="font-sans text-xs tracking-widest uppercase text-[#7a9aaa]">{{ info.label }}</span>
+            <span class="font-sans text-sm font-semibold text-[#4a5560]">{{ info.value }}</span>
           </div>
         </div>
       </article>
@@ -38,16 +37,22 @@
   </section>
 
   <!-- Tarifs -->
-  <section class="py-20 px-6 bg-[#e8e6e0]">
+  <section class="py-20 px-6 bg-[#dce8ed]">
     <div class="max-w-3xl mx-auto text-center">
-      <p class="text-[#c9a84c] font-sans text-xs tracking-[0.3em] uppercase mb-4">Investissement</p>
-      <h2 class="font-serif text-4xl font-light text-[#3d4a5c] mb-12">Tarifs</h2>
+      <p class="font-sans text-xs font-medium tracking-[0.3em] uppercase text-[#7a9aaa] mb-4">Investissement</p>
+      <h2 class="font-sans text-4xl font-bold uppercase text-[#4a5560] mb-12">Tarifs</h2>
       <div class="grid md:grid-cols-3 gap-6">
-        <div v-for="t in tarifs" :key="t.label" class="bg-[#f4f3f0] p-8 border border-[#e8e6e0] hover:border-[#c9a84c] transition-colors">
-          <p class="font-serif text-4xl text-[#c9a84c] mb-2">{{ t.price }}</p>
-          <p class="font-sans text-sm font-semibold text-[#3d4a5c] mb-2">{{ t.label }}</p>
-          <p class="font-sans text-xs font-light text-[#7a8a7e]">{{ t.detail }}</p>
+        <div v-for="t in tarifs" :key="t.label" class="bg-white border border-[#b8cdd6] p-8 hover:border-[#7a9aaa] transition-colors">
+          <p class="font-serif text-5xl text-[#e8821e] font-light mb-3">{{ t.price }}</p>
+          <p class="font-sans text-sm font-semibold text-[#4a5560] mb-2">{{ t.label }}</p>
+          <p class="font-sans text-xs font-light text-[#7a9aaa]">{{ t.detail }}</p>
         </div>
+      </div>
+      <div class="mt-10">
+        <RouterLink to="/contact"
+          class="inline-block bg-[#e8821e] text-white font-sans font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[#cf7018] transition-colors">
+          Réserver un cours d'essai gratuit
+        </RouterLink>
       </div>
     </div>
   </section>
