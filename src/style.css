@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ardoise: #3d4a5c;
+  --color-or: #c9a84c;
+  --color-brume: #f4f3f0;
+  --color-sauge: #7a8a7e;
+  --color-pierre: #e8e6e0;
+
+  --font-family-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-family-sans: 'Jost', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-brume);
+  color: var(--color-ardoise);
+}
